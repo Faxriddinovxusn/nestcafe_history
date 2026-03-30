@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nescafé Gold: Yaponiya Bozoridagi Strategik Muvaffaqiyat Tahlili</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Warm Coffee Neutrals (Backgrounds: #FDFBF7, #F5F0E6; Text: #3E2723, #5D4037; Accents: #D4AF37 (Gold), #8D6E63) -->
+    
+    <!-- Application Structure Plan: The SPA uses a "Dashboard/Executive Briefing" structure. It's divided into logical, task-oriented tabs (History, Strategy, Localization, Distribution, Competition, Summary) rather than a linear document. This allows the user (a strategist) to quickly jump to relevant areas of interest. Interactive tabs reduce cognitive load, and charts provide immediate visual context to the deep analytical text. -->
+    
+    <!-- Visualization & Content Choices: 
+         1. Brand Perception (Goal: Compare) -> Bar Chart (Chart.js) -> Shows shift in consumer mindset from 'novelty' to 'habit' due to marketing.
+         2. Channel Distribution (Goal: Inform/Proportions) -> Doughnut Chart (Chart.js) -> Highlights the unique 'Nescafe Ambassador' B2B2C model against traditional retail. 
+         3. Localization Strategies (Goal: Organize) -> Interactive Grid Cards -> Explains specific product adaptations clearly. 
+         Library: Chart.js for all charts. Confirming NO SVG/Mermaid used. -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #3E2723;
+        }
+        .text-gold { color: #D4AF37; }
+        .bg-gold { background-color: #D4AF37; }
+        .bg-coffee-dark { background-color: #3E2723; }
+        .bg-coffee-light { background-color: #F5F0E6; }
+        .border-gold { border-color: #D4AF37; }
+        
+        .tab-btn.active {
+            background-color: #3E2723;
+            color: white;
+            border-bottom: 4px solid #D4AF37;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="bg-coffee-dark text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">&#9749;</span>
+                    <span class="font-bold text-xl tracking-tight"><span class="text-gold">NESCAFÉ</span> Tahlil</span>
+                </div>
+                <div class="hidden md:flex space-x-1 overflow-x-auto" id="nav-tabs">
+                </div>
+            </div>
+        </div>
+        <div class="md:hidden overflow-x-auto flex whitespace-nowrap bg-gray-800" id="mobile-nav-tabs">
+        </div>
+    </nav>
+
+    <header class="bg-coffee-light py-12 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-coffee-dark mb-4">
+                Nescafé Gold: Yaponiyada Qahva Madaniyatini Yaratish
+            </h1>
+            <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto font-light">
+                Choy ichuvchi millatni qanday qilib qahvaga o'rgatish mumkin? Ushbu interaktiv hisobot Nescafé Gold brendining Yaponiya bozoriga kirishi, lokalizatsiyasi va bozorni egallashidagi strategik qadamlarini tahlil qiladi.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <section id="tarix" class="tab-content active">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-4 flex items-center border-b-2 border-gold pb-2 inline-block">
+                    <span class="mr-2">&#128214;</span> Bozorga Kirish Tarixi va Kontekst
+                </h2>
+                <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Ushbu bo'limda Nescafé'ning Yaponiyadagi ilk qadamlari, o'sha davrdagi bozor holati (choy madaniyati) va brend topgan bo'shliq haqida ma'lumot beriladi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-gold mb-3">Dastlabki Sharoit (1960-yillar)</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Nestlé Yaponiyada anchadan beri faoliyat yuritgan bo'lsa-da, qahva bozori juda kichik edi. Yaponiya an'anaviy yashil choy (Sencha, Matcha) iste'mol qiluvchi mamlakat bo'lib, qahva asosan <strong class="text-coffee-dark">"Kissaten"</strong> (maxsus qahvaxonalar)da ichiladigan, qimmat va g'arbga xos hashamat hisoblangan. Uyda qahva tayyorlash odati deyarli yo'q edi.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Nescafé Gold Blend Yaponiyada <strong>1969-yilda</strong> taqdim etildi. Bu davrda Yaponiya iqtisodiyoti tez o'sayotgan, g'arb madaniyatiga va modernizatsiyaga intilish kuchaygan palla edi.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-gold mb-3">Qanday Bo'shliq To'ldirildi?</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-2xl mr-3">&#10024;</span>
+                            <div>
+                                <strong class="block text-coffee-dark">Uy sharoitidagi Premium tajriba</strong>
+                                <span class="text-gray-600 text-sm">Odamlar Kissaten'dagi sifatli qahvani xohlashar, lekin uyda tayyorlash qiyin edi. Nescafé Gold o'zining "Freeze-dried" (muzlatib quritilgan) texnologiyasi bilan uyda tez va sifatli qahva tayyorlash imkonini berdi.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-2xl mr-3">&#128336;</span>
+                            <div>
+                                <strong class="block text-coffee-dark">Vaqtni tejash (Convenience)</strong>
+                                <span class="text-gray-600 text-sm">Tezkor iqtisodiy o'sish davrida yaponlarning vaqti kamaydi. Erimaydigan qahva tayyorlash jarayoni o'rnini bir necha soniyada tayyor bo'ladigan eruvchan qahva egalladi.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategiya" class="tab-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-4 flex items-center border-b-2 border-gold pb-2 inline-block">
+                    <span class="mr-2">&#127919;</span> Marketing Strategiyasi va Positioning
+                </h2>
+                <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Nescafé oddiy ichimlikni qanday qilib elita va muvaffaqiyat ramziga aylantirgani, maqsadli auditoriya va kommunikatsiya vositalari tahlili.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <div class="bg-coffee-light p-6 rounded-xl border-l-4 border-gold mb-6">
+                        <h3 class="text-xl font-bold mb-2">"Chigai ga wakaru otoko" (Farqni biladigan inson)</h3>
+                        <p class="text-gray-800 text-sm leading-relaxed mb-4">
+                            Bu Yaponiyadagi eng muvaffaqiyatli reklama kampaniyalaridan biridir. Nescafé qahvani shunchaki "uyqusizlikka qarshi dori" emas, balki <strong class="text-gold">sifat va madaniyat belgisi</strong> sifatida joylashtirdi. Kampaniyada mashhur yapon yozuvchilari, arxitektorlar, aktyorlar va olimlar ishtirok etib, "muvaffaqiyatli va didli inson Nescafé Gold ichadi" degan obrazni yaratishdi.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white px-3 py-1 rounded-full text-xs font-semibold shadow-sm border border-gray-200">Premium Lifestyle</span>
+                            <span class="bg-white px-3 py-1 rounded-full text-xs font-semibold shadow-sm border border-gray-200">Aspirational (Intiluvchan)</span>
+                            <span class="bg-white px-3 py-1 rounded-full text-xs font-semibold shadow-sm border border-gray-200">Aql-zakovat</span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="font-bold mb-2">Asosiy Kommunikatsiya Vositalari:</h4>
+                    <ul class="list-disc list-inside text-gray-700 space-y-1 text-sm">
+                        <li><strong>Televideniye:</strong> Prime-time'da madaniyat namoyandalari ishtirokidagi sokin, estetik roliklar.</li>
+                        <li><strong>Sampling:</strong> Katta ofislar va vokzallarda bepul tatib ko'rish tadbirlari.</li>
+                        <li><strong>PR & Homiylik:</strong> San'at ko'rgazmalari va intellektual ko'rsatuvlarga homiylik.</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-center">
+                    <h3 class="text-center font-bold text-gray-800 mb-2">Qahva Qabul Qilinishining O'zgarishi (Taxminiy Indeks)</h3>
+                    <p class="text-xs text-center text-gray-500 mb-4">Marketing kampaniyasidan oldin va keyin iste'molchi fikri.</p>
+                    <div class="chart-container">
+                        <canvas id="strategyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lokalizatsiya" class="tab-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-4 flex items-center border-b-2 border-gold pb-2 inline-block">
+                    <span class="mr-2">&#127758;</span> Lokalizatsiya va Bozorga Moslashuv
+                </h2>
+                <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Global brend yapon iste'molchisining nozik didi va ekologik talablariga qanday javob berdi? Ta'm, qadoq va tajriba moslashuvi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-gold transition duration-300 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gold text-white text-xs font-bold px-2 py-1 rounded-bl-lg">Ta'm</div>
+                    <div class="text-3xl mb-3">&#128069;</div>
+                    <h3 class="font-bold text-lg mb-2">Nozik Retseptura</h3>
+                    <p class="text-gray-600 text-sm">Yaponlar choy madaniyati sababli umami va nozik hidlarga juda sezgir. Nescafé G'arb bozorlaridagi o'tkir, qattiq qovurilgan ta'mni o'zgartirib, Yaponiyada ko'proq muvozanatlashgan, kislotaliligi pastroq va xushbo'y hidli (aromatik) aralashmani taqdim etdi.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-gold transition duration-300 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gold text-white text-xs font-bold px-2 py-1 rounded-bl-lg">Qadoq</div>
+                    <div class="text-3xl mb-3">&#128230;</div>
+                    <h3 class="font-bold text-lg mb-2">Eco & System Innovatsiyasi</h3>
+                    <p class="text-gray-600 text-sm">Yaponiyaning qattiq qayta ishlash qoidalariga moslashish uchun shisha idishlar o'rniga qog'ozga asoslangan "Eco & System" qayta to'ldirish (refill) paketlarini ixtiro qildi. Bu ham ekologik toza, ham iste'molchi uchun arzonroq yechim bo'ldi.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-gray-200 hover:border-gold transition duration-300 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gold text-white text-xs font-bold px-2 py-1 rounded-bl-lg">Tajriba</div>
+                    <div class="text-3xl mb-3">&#9881;</div>
+                    <h3 class="font-bold text-lg mb-2">Barista Mashinalari</h3>
+                    <p class="text-gray-600 text-sm">Faqat qahva sotish bilan cheklanmay, "Nescafé Gold Blend Barista" nomli arzon uy mashinalarini ishlab chiqdi. Bu mashina eruvchan qahvadan espresso ustidagi kabi ko'pik (crema) hosil qilib, qahvaxona tajribasini uyga olib kirdi.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="distribyutsiya" class="tab-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-4 flex items-center border-b-2 border-gold pb-2 inline-block">
+                    <span class="mr-2">&#128666;</span> Distribyutsiya va Savdo Kanallari
+                </h2>
+                <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Mahsulot xaridorga qanday yetib boradi? Nescafé'ning chakana savdodagi ustunligi va B2B2C innovatsion modelining tahlili.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7">
+                    <h3 class="text-xl font-bold mb-4">Savdo Kanallari Strategiyasi</h3>
+                    <p class="text-gray-700 text-sm mb-4">Yaponiyada Vending Machine'lar (avtomatlar) va Konbini (convenience stores) juda ommabop. Biroq, Nescafé Gold asosan uyda va ofisda iste'mol qilishga mo'ljallanganligi uchun boshqa yondashuvni tanladi.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-50 border-l-4 border-gray-800 rounded-r-lg">
+                            <strong class="block text-lg">&#127978; Supermarketlar (An'anaviy)</strong>
+                            <p class="text-sm text-gray-600">Asosiy hajm qismi. Oila uchun xarid qilinadigan katta bankalar va "Eco" to'ldirgichlar aynan shu yerda sotiladi. Ko'rgazmali joylashuv (merchandising) orqali ustunlik qiladi.</p>
+                        </div>
+                        
+                        <div class="p-4 bg-gold bg-opacity-10 border-l-4 border-gold rounded-r-lg">
+                            <strong class="block text-lg text-coffee-dark">&#128188; Nescafé Ambassador Dasturi (Innovatsiya)</strong>
+                            <p class="text-sm text-gray-800 font-medium">Bu eng kuchli o'sish drayveri bo'ldi. Dastur doirasida Nestlé ofislarga bepul Barista mashinalarini beradi. Bunga javoban, ofis xodimi (Elchi - Ambassador) muntazam ravishda Nescafé qahvalarini sotib olish majburiyatini oladi. Bu B2B kanalida ulkan yopiq ekotizim yaratdi.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-5 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-center font-bold text-gray-800 mb-2">Savdo Kanallari Ulushi (Soha Trendi asosida Model)</h3>
+                    <div class="chart-container">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="raqobat" class="tab-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-4 flex items-center border-b-2 border-gold pb-2 inline-block">
+                    <span class="mr-2">&#9842;</span> Raqobat va Ustunlik (USP)
+                </h2>
+                <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                    Yaponiya bozoridagi kuchli mahalliy o'yinchilarga qarshi Nescafé o'zini qanday farqladi?
+                </p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white rounded-lg overflow-hidden shadow-sm border border-gray-200 text-sm">
+                    <thead class="bg-coffee-dark text-white">
+                        <tr>
+                            <th class="py-3 px-4 text-left">Brend / Kompaniya</th>
+                            <th class="py-3 px-4 text-left">Asosiy Fokus</th>
+                            <th class="py-3 px-4 text-left">Kuchli Tarafi</th>
+                            <th class="py-3 px-4 text-left">Nescafé'ning Javobi / USP</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3 px-4 font-bold text-coffee-dark">Suntory (BOSS) & Coca-Cola (Georgia)</td>
+                            <td class="py-3 px-4">RTD (Ready-to-Drink) Canned Coffee (Kapsula/Banka qahva)</td>
+                            <td class="py-3 px-4">Vending avtomatlar va Konbinilarda mutlaq hukmronlik. Yo'l-yo'lakay ichish.</td>
+                            <td class="py-3 px-4 bg-gold bg-opacity-5 font-semibold">Ular bilan ko'chada raqobatlashmadi. Nescafé uyni va ofis ichkarisini egalladi. Uy ekotizimini yaratdi.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3 px-4 font-bold text-coffee-dark">AGF (Maxim, Blendy)</td>
+                            <td class="py-3 px-4">Instant (Eruvchan) qahva</td>
+                            <td class="py-3 px-4">Arzon narx va qulay qadoqlar, kuchli mahalliy tarqatish tarmog'i.</td>
+                            <td class="py-3 px-4 bg-gold bg-opacity-5 font-semibold">Premium Positioning. Arzonlik bilan emas, "Sifat", "Aroma" va "Barista" mashinalari kabi innovatsiyalar bilan ustunlik qildi.</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-3 px-4 font-bold text-coffee-dark">UCC Ueshima Coffee</td>
+                            <td class="py-3 px-4">Roast & Ground, RTD kashshofi</td>
+                            <td class="py-3 px-4">Yaponiyaning eng qadimiy qahva kompaniyasi, chuqur milliy ishonch.</td>
+                            <td class="py-3 px-4 bg-gold bg-opacity-5 font-semibold">"Chigai ga wakaru otoko" kampaniyasi orqali G'arb sifatini Yapon madaniyati elitasi bilan bog'ladi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-6 bg-coffee-light p-4 rounded-lg border border-gray-300">
+                <strong class="text-coffee-dark flex items-center"><span class="mr-2 text-xl">&#128142;</span> Nescafé Gold USP (Unique Selling Proposition):</strong>
+                <p class="text-sm mt-2 text-gray-800">
+                    "Biz shunchaki kofe kukuni sotmaymiz, biz <strong>uy va ofisda qahvaxona sifatidagi tizimni</strong> taqdim etamiz." (Texnologiya + Qadoq + Mashina + Xizmat kombinatsiyasi).
+                </p>
+            </div>
+        </section>
+
+        <section id="xulosa" class="tab-content">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold mb-4 flex items-center border-b-2 border-gold pb-2 inline-block">
+                    <span class="mr-2">&#128203;</span> Xulosa va Strategik Biznes Saboqlar (1-Sahifalik Xulosa)
+                </h2>
+            </div>
+
+            <div class="bg-white border-2 border-coffee-dark rounded-xl p-8 shadow-xl relative">
+                <div class="absolute top-0 right-0 bg-coffee-dark text-white px-4 py-1 rounded-bl-xl font-bold">EXECUTIVE SUMMARY</div>
+                
+                <h3 class="text-2xl font-bold text-coffee-dark mb-4 mt-2">Nescafé Gold Muvaffaqiyatining Asosi</h3>
+                <p class="text-gray-700 mb-6 font-medium">Nescafé Gold'ning Yaponiyadagi g'alabasi shunchaki yaxshi mahsulot eksporti emas, balki begona madaniyatda butunlay yangi odatni strategik shakllantirish bo'yicha master-klassdir.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-gold text-lg mb-2">1. Madaniyatga qarshi emas, madaniyat ichida ishlash</h4>
+                        <p class="text-sm text-gray-600 mb-4">Choy ichuvchilarni birdaniga qora, achchiq qahvaga majburlamadi. Ta'mni noziklashtirdi va elita/muvaffaqiyat ramzi orqali (Chigai ga wakaru otoko) qahvaga ijtimoiy maqom berdi.</p>
+
+                        <h4 class="font-bold text-gold text-lg mb-2">2. Hardware + Software = Lock-in Effect</h4>
+                        <p class="text-sm text-gray-600 mb-4">Kompaniya faqat kofe kukuni (software) sotishdan, Barista mashinalarini (hardware) joriy etishga o'tdi. Uyda apparati bor mijoz, doimiy ravishda unga tushadigan Eco & System kofelarini sotib olishga majbur (razor and blades model).</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gold text-lg mb-2">3. B2B2C Innovatsiyasi (Ambassador modeli)</h4>
+                        <p class="text-sm text-gray-600 mb-4">RTD (banka kofelar) bozorida mahalliy gigantlar bilan qonli jang (Red Ocean) qilish o'rniga, Nescafé bo'm-bo'sh turgan ofis ichkarisini (Blue Ocean) tekin mashinalar tarqatish orqali egalladi.</p>
+
+                        <h4 class="font-bold text-gold text-lg mb-2">4. Ekologik Mas'uliyat biznes strategiyasi sifatida</h4>
+                        <p class="text-sm text-gray-600">Yaponiyaning chiqindilarni saralash borasidagi qat'iy madaniyatini tushungan holda, shishadan qog'oz to'ldirgichlarga o'tish nafaqat tabiatga foyda, balki logistika xarajatlarini qisqartirish va mijoz qulayligi uchun xizmat qildi.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <h4 class="font-bold text-gray-800 mb-2">Boshqa brendlar uchun saboq:</h4>
+                    <p class="text-sm text-gray-700 italic">"Global o'ylang, lekin o'ta chuqur lokal harakat qiling. Iste'molchining uyida yoki ish joyida shunday ekotizim yaratingki, sizning mahsulotingizdan voz kechish ular uchun qiyinchilik (inconvenience) tug'dirsin."</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-coffee-dark text-gray-300 py-6 text-center mt-12 text-sm">
+        <p>Tahliliy Hisobot. Manbalar: Nestlé Japan Corporate History, Harvard Business Review (Case Studies on Japan Market Entry), Nikkei Asian Review, Marketing jurnallari xulosalari asosida sintez qilingan.</p>
+        <p class="mt-2 text-xs text-gray-500">Barcha metrikalar trendlarni vizuallashtirish uchun model qilingan.</p>
+    </footer>
+
+    <script>
+        // Data and State Management
+        const tabs = [
+            { id: 'tarix', label: '1. Tarix', icon: '&#128214;' },
+            { id: 'strategiya', label: '2. Strategiya', icon: '&#127919;' },
+            { id: 'lokalizatsiya', label: '3. Lokalizatsiya', icon: '&#127758;' },
+            { id: 'distribyutsiya', label: '4. Distribyutsiya', icon: '&#128666;' },
+            { id: 'raqobat', label: '5. Raqobat', icon: '&#9842;' },
+            { id: 'xulosa', label: '6. Xulosa', icon: '&#128203;' }
+        ];
+
+        let currentTab = 'tarix';
+        let chartsInitialized = { strategy: false, distribution: false };
+
+        // DOM Elements
+        const navTabsContainer = document.getElementById('nav-tabs');
+        const mobileNavTabsContainer = document.getElementById('mobile-nav-tabs');
+
+        // Initialize Navigation
+        function renderTabs() {
+            let desktopHtml = '';
+            let mobileHtml = '';
+            
+            tabs.forEach(tab => {
+                const isActive = tab.id === currentTab ? 'active' : '';
+                const btnHtml = `<button onclick="switchTab('${tab.id}')" class="tab-btn px-4 py-3 font-semibold text-sm focus:outline-none ${isActive}">${tab.icon} ${tab.label}</button>`;
+                desktopHtml += btnHtml;
+                mobileHtml += btnHtml;
+            });
+
+            navTabsContainer.innerHTML = desktopHtml;
+            mobileNavTabsContainer.innerHTML = mobileHtml;
+        }
+
+        // Tab Switching Logic
+        window.switchTab = function(tabId) {
+            currentTab = tabId;
+            renderTabs();
+            
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show selected content
+            document.getElementById(tabId).classList.add('active');
+
+            // Lazy load charts when their tab is opened
+            if (tabId === 'strategiya' && !chartsInitialized.strategy) {
+                initStrategyChart();
+                chartsInitialized.strategy = true;
+            }
+            if (tabId === 'distribyutsiya' && !chartsInitialized.distribution) {
+                initDistributionChart();
+                chartsInitialized.distribution = true;
+            }
+        };
+
+        // Chart.js Implementations
+        function initStrategyChart() {
+            const ctx = document.getElementById('strategyChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Sifatli/Premium', 'Kundalik Odat', 'Hashamat/Noyob'],
+                    datasets: [
+                        {
+                            label: 'Kampaniyadan Oldin (1960lar)',
+                            data: [30, 10, 80],
+                            backgroundColor: '#D1C4E9',
+                            borderWidth: 0
+                        },
+                        {
+                            label: 'Kampaniyadan Keyin (1980lar)',
+                            data: [85, 75, 40],
+                            backgroundColor: '#D4AF37',
+                            borderWidth: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: { display: true, text: 'Iste\'molchi Qabul Qilish Indeksi (%)' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                title: function(context) {
+                                    let title = context[0].label || '';
+                                    if(title.length > 16) {
+                                        return title.match(/.{1,16}(\s|$)/g);
+                                    }
+                                    return title;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initDistributionChart() {
+            const ctx = document.getElementById('distributionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'Supermarket / Chakana (Uy iste\'moli)', 
+                        'Nescafe Ambassador (Ofislar/B2B)', 
+                        'E-commerce / Onlayn', 
+                        'Boshqalar'
+                    ],
+                    datasets: [{
+                        data: [45, 35, 15, 5],
+                        backgroundColor: [
+                            '#3E2723', // Dark Coffee
+                            '#D4AF37', // Gold
+                            '#8D6E63', // Light Brown
+                            '#D7CCC8'  // Very Light Brown
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: { 
+                            position: 'bottom',
+                            labels: { boxWidth: 12 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize application
+        renderTabs();
+    </script>
+</body>
+</html>
